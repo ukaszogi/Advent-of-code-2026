@@ -1,0 +1,10 @@
+[workspace]
+authors = ["Łukasz Szczyt <ukaszogi@gmail.com>"]
+channels = ['conda-forge']
+name = "adventofcode"
+platforms = ['linux-64']
+version = "0.1.0"
+
+[tasks]
+
+[dependencies]
