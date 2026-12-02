@@ -16,8 +16,8 @@ with open("02/input.txt", "r") as file:
 
     # HACK: The trailing `- 1`
     # It works as a _waypoint switching cost_.
-    # It carries over correctly for counts[waypoint] = 0. 
-    # Because if the switch to 5 is not possible, the next is a switch to 4.
+    # It carries over correctly for counts[waypoint] = 0,
+    # because if the switch to 5 is not possible, the next is a switch to 4.
 
     count += counts["r"] * 6
     count += counts["v"] * 6 - 1
@@ -32,6 +32,14 @@ with open("02/input.txt", "r") as file:
     # It's worse if the two last otpimal waypoints are missing (-2).
     # Finally, if we put an empty `line`, the result is -5, nonsense!
     # A deeply nested if statement fixes, but looks terrible.
+
+    rev = "oygbv"
+    for trailing in rev:
+        if counts[trailing] != 0:
+            # print(trailing, "!= 0, :", counts[trailing])
+            break
+        # print(trailing, "== 0")
+        count += 1
 
     print(count)
 
