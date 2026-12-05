@@ -4,9 +4,8 @@ from Microwave import Microwave
 microwave = Microwave("[9] [*9] [/2] [1->9] [oct] [bksp]")
 
 with open("05/input.txt") as file:
-    # mw = Microwave(file.readline())
-    mw = Microwave("[9] [*9] [/2] [1->9] [oct] [bksp]")
-    # print(mw)
+    mw = Microwave(file.readline())
+    # mw = Microwave("[9] [*9] [/2] [1->9] [oct] [bksp]")
     results = set()
 
     for fir_press in (range(len(mw))):

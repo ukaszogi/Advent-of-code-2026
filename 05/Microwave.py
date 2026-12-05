@@ -1,4 +1,5 @@
 import re
+from typing import Self
 
 
 def create_append(a):
@@ -46,7 +47,6 @@ class Button:
         return self.__action(x)
 
 
-
 class Microwave:
     def __init__(self, buttons: str):
         self.__display = 0
@@ -62,21 +62,21 @@ class Microwave:
     def __str__(self):
         return f"{self.__display}: {self.__but_strs}"
 
-    def press(self, but_nr):
+    def press(self, but_nr) -> Self:
         self.__stack.append(self.__display)
         self.__display = self.__buttons[but_nr].press(self.__display)
         return self
 
     @property
-    def display(self):
+    def display(self) -> int:
        return self.__display
 
-    def reset(self):
-        self.__display = 0
+    def reset(self, display = 0) -> Self:
+        self.__display = display
+        self.__stack = []
         return self
 
-    def undo(self):
+    def undo(self) -> Self:
         self.__display = self.__stack.pop()
         return self
-
 
