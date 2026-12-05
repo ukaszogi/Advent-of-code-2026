@@ -1,3 +1,5 @@
+# TODO: Usefull comments
+
 with open('04/input.txt') as file:
     lines = [line.strip() for line in file]
     result = []

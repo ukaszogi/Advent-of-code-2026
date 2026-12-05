@@ -1,4 +1,4 @@
-from sys import exit
+# TODO: Usefull comments
 
 with open('04/input.txt') as file:
     line = file.read().replace("\n", "")
