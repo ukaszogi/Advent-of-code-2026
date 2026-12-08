@@ -1,3 +1,7 @@
+# INFO: The part 2 also solves part 1.
+# Also does it much better and is better documented.
+# This file and it's method is kinda deprecated
+
 from math import ceil, sqrt
 
 psw = "abcde"
@@ -8,8 +12,6 @@ with open("08/input.txt", "r") as file:
     psw = file.readline().strip().split(": ")[1]
     start = int(file.readline().strip().split(": ")[1])
     length = int(file.readline().strip().split(": ")[1])
-    print(psw, start, length)
-
 
 n = ceil(sqrt(2*(start+length-len(psw))))
 

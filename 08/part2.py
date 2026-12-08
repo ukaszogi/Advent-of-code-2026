@@ -1,36 +1,28 @@
 from math import floor, sqrt
 
-psw = "abcde"
+seed = "abcde"
 start = 60
 length = 8
-st = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "A", "B", "C", "D", "E", "F", "G", "H", "I"]
 
 with open("08/input.txt", "r") as file:
-    psw = file.readline().strip().split(": ")[1]
+    seed = file.readline().strip().split(": ")[1]
     start = int(file.readline().strip().split(": ")[1])
     length = int(file.readline().strip().split(": ")[1])
 
 start += 100000000000000
-print(psw, start, length)
 
-def revs(r_pos):
+def rev_num(r_pos) -> int:
+    """ 
+    Calculates the rev number.
+
+    Revs fill the text to the right with in a specific pattern:
+        `seed122333444455555666666`
+
+    This function returns that number
+    """
     return 1 + floor((sqrt(1 + 8 * r_pos) - 1) / 2)
 
-
-# for i in range(1, 12):
-#     psw += st[i] * i
-# print(psw)
-# print(" "*(start-1), "|"*length, sep="")
-# print(5* " ", end="")
-# for i in range(len(psw) - 5):
-#     print(st[revs(i)], end="")
-# print("\nrevs and st work\n")
-
-# *0 -> 0,
-# *1-2 -> 2-1,
-# *3-5 -> 4-2,
-# *6-9 -> 6-6
-
+# INFO: 
 # rev | l_positions | r_positions
 # 1   | 0           | 0
 # 2   | 1-2         | 1-2
@@ -42,18 +34,27 @@ def revs(r_pos):
 # The distance between the r_last and r_pos is the distance between l_first and l_pos
 
 
-def letsgoo(r_pos):
-    rev = revs(r_pos)
+def r_to_l(r_pos):
+    """
+    Jumps rev back, converts from r_pos to l_pos.
+
+    Where l_pos lands is usually many revs before the current (7285 -> 164 -> 20...), making this very quick.
+    """
+
+    rev = rev_num(r_pos)
+    """The rev number for the r_pos"""
+
     last = (rev*(rev+1)) // 2 - 1
+    """The last r_pos within that rev"""
+
+    # INFO: (rev - 1) is the l_pos of last. (last - r_pos) is the recomp
     l_pos = rev - 1 + last - r_pos
     return l_pos
 
 for i in range(length):
     l_pos = start - 1 + i
-    while(l_pos >= len(psw)):
-        l_pos = letsgoo(l_pos - len(psw))
+    while(l_pos >= len(seed)):
+        l_pos = r_to_l(l_pos - len(seed))
 
-    print(psw[l_pos], end="")
-# ppppp 1 22 333 4444 55555 666666 
-# start - len(starting_psw) + 1 = start onto the repeating part (so [0] is the next one after the end)
+    print(seed[l_pos], end="")
 
