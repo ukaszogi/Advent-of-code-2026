@@ -38,10 +38,12 @@ parent = [[[(y, x, z) for z in range(2)] for x in range(len(grid[0]))] for y in 
 def prnt(y, x, z) -> tuple[int, int, Literal[0, 1]]:
     return parent[y][x][z]
 
-def root(y, x, z) -> tuple[int, int, Literal[0, 1]]:
+def root(y, x, z, compress = False) -> tuple[int, int, Literal[0, 1]]:
     r = prnt(y, x, z)
     while r != prnt(*r):
         r = prnt(*r)
+    if compress:
+        parent[y][x][z] = r
     return r
 
 def ends(x: int, y: int, tile) -> tuple[tuple[int, int, Literal[0, 1]], tuple[int, int ,Literal[0, 1]]]:
@@ -74,7 +76,7 @@ def fill_parent():
 
             if not same_root(x, y, tile):
                 end1, end2 = ends(x, y, tile)
-                r1, r2 = root(*end1), root(*end2)
+                r1, r2 = root(*end1, compress=True), root(*end2, compress=True)
                 parent[r1[0]][r1[1]][r1[2]] = r2
 
 fill_parent()
@@ -113,4 +115,5 @@ print_v(grid)
 print(calculate_costs(grid))
 
 # BUG: Calculates correct solution for both example circuits, for input after 8 mins prints a circuit but it's cost is to low (8745533448)
+# After implementing the path compression the time was cut down to 4 mins. Ideally it should compress all paths afetr part1.
 
