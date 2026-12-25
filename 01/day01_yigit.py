@@ -1,14 +1,8 @@
-#!/usr/bin/env python
-# coding: utf-8
-
-# In[5]:
-
-
 from collections import Counter
 from math import prod
 
 def read_ids():
-    """Save the inputs in an integer list."""
+    """Read one integer id per line from input.txt."""
     with open('input.txt', 'r') as file:
         return [int(line) for line in file]
 
@@ -21,17 +15,4 @@ def extreme_products(ids, n=3):
 if __name__ == "__main__":
     ids = read_ids()
     top, bottom = extreme_products(ids)
-    print(top, down)
-
-
-# In[ ]:
-
-
-
-
-
-# In[ ]:
-
-
-
-
+    print(top, bottom)
